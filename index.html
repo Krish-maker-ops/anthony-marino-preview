@@ -58,8 +58,33 @@
     }
 
     html.modal-open,
-    body.modal-open {
+    body.modal-open,
+    html.menu-open,
+    body.menu-open {
       overflow: hidden !important;
+      overscroll-behavior: none;
+    }
+
+    /* Mobile navigation must sit above every page section and its animations. */
+    #mobile-menu {
+      isolation: isolate;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    @media (max-width: 767px) {
+      #mobile-menu {
+        padding-top: max(6rem, env(safe-area-inset-top));
+        padding-bottom: max(3rem, env(safe-area-inset-bottom));
+      }
+
+      #mobile-menu .mobile-nav-link {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: 0.5rem 1rem;
+        text-align: center;
+      }
     }
 
     .studio-canvas {
@@ -124,7 +149,7 @@
   <!-- ======================================================================= -->
   <!-- SECTION 00C: FIXED VIEWPORT CHROME (HEADER, NAV, SOCIALS, SCROLL INDEX) -->
   <!-- ======================================================================= -->
-  <header class="fixed top-0 left-0 right-0 z-40 pointer-events-none px-6 sm:px-10 md:px-14 py-6 sm:py-8 flex items-start justify-between">
+  <header class="fixed top-0 left-0 right-0 z-[60] pointer-events-none px-6 sm:px-10 md:px-14 py-6 sm:py-8 flex items-start justify-between">
     <a href="#home" aria-label="Anthony Marino Home"
        class="pointer-events-auto group inline-flex flex-col leading-[0.95] font-display font-extrabold text-sm sm:text-base tracking-[0.22em] text-offWhite select-none">
       <span class="transition-transform duration-300 group-hover:translate-x-0.5">AN</span>
@@ -149,7 +174,8 @@
       </a>
     </nav>
 
-    <button id="mobile-menu-btn" aria-label="Toggle Menu"
+    <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu"
+            aria-controls="mobile-menu" aria-expanded="false"
             class="pointer-events-auto md:hidden flex flex-col justify-center items-end space-y-1.5 p-2 text-offWhite focus:outline-none">
       <span id="bar-1" class="block w-5 h-[1.5px] bg-offWhite transition-transform duration-300"></span>
       <span id="bar-2" class="block w-3.5 h-[1.5px] bg-offWhite transition-all duration-300"></span>
@@ -157,8 +183,9 @@
   </header>
 
   <!-- Mobile Fullscreen Drawer -->
-  <div id="mobile-menu"
-       class="fixed inset-0 z-30 bg-obsidian/95 backdrop-blur-md flex flex-col items-center justify-center space-y-8 opacity-0 pointer-events-none transition-opacity duration-300 md:hidden">
+  <div id="mobile-menu" role="dialog" aria-modal="true" aria-label="Mobile navigation"
+       aria-hidden="true" inert
+       class="fixed inset-0 z-[50] bg-obsidian/98 backdrop-blur-md flex flex-col items-center justify-center space-y-8 opacity-0 pointer-events-none transition-opacity duration-300 md:hidden">
     <a href="#home" class="mobile-nav-link text-sm font-bold uppercase tracking-ultra text-offWhite">01 &nbsp; HOME</a>
     <a href="#projects" class="mobile-nav-link text-sm font-bold uppercase tracking-ultra text-mutedGray hover:text-offWhite">02 &nbsp; PROJECTS</a>
     <a href="#services" class="mobile-nav-link text-sm font-bold uppercase tracking-ultra text-mutedGray hover:text-offWhite">03 &nbsp; SERVICES</a>
@@ -356,7 +383,7 @@
     </section>
 
     <!-- SECTION 04: CONTACT & FOOTER -->
-    <section id="contact" data-index=".04"
+    <section id="contact" data-index=".04 "
              class="portfolio-section relative min-h-screen flex flex-col justify-between px-6 sm:px-14 md:px-24 pt-24 pb-12 border-t border-hairline/30">
       <span class="hidden lg:block absolute bottom-10 left-24 text-xs font-medium tracking-micro text-mutedGray/50 select-none">.04</span>
 
@@ -439,7 +466,7 @@
 
   <!-- SECTION 05: LIGHTBOX MODAL & TOAST -->
   <div id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"
-       class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 md:p-10 bg-obsidian/95 backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-300">
+       class="fixed inset-0 z-[70] flex items-center justify-center p-3 sm:p-6 md:p-10 bg-obsidian/95 backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-300">
     <div id="project-modal-panel"
          class="relative inline-flex flex-col w-fit max-w-[94vw] bg-slateCard border border-offWhite/20 rounded-sm shadow-[0_35px_90px_rgba(0,0,0,0.95)] overflow-hidden transform scale-95 transition-transform duration-300">
       <button id="close-modal-btn" type="button" aria-label="Close Viewer"
@@ -472,7 +499,7 @@
   </div>
 
   <div id="toast-notification"
-       class="fixed bottom-8 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 bg-slateElevated border border-hairline rounded-sm shadow-editorial text-[10px] font-semibold uppercase tracking-micro text-offWhite opacity-0 pointer-events-none transition-all duration-300 translate-y-2">
+       class="fixed bottom-8 left-1/2 -translate-x-1/2 z-[80] px-5 py-2.5 bg-slateElevated border border-hairline rounded-sm shadow-editorial text-[10px] font-semibold uppercase tracking-micro text-offWhite opacity-0 pointer-events-none transition-all duration-300 translate-y-2">
     COPIED TO CLIPBOARD
   </div>
 
@@ -920,26 +947,7 @@
       document.getElementById('active-project-card').addEventListener('click', openProjectModal);
       document.getElementById('close-modal-btn').addEventListener('click', closeProjectModal);
       modal.addEventListener('click', (e) => { if (e.target === modal) closeProjectModal(); });
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') {
-          closeProjectModal();
-          return;
-        }
-        const isModalOpen = !modal.classList.contains('opacity-0');
-        if (!isModalOpen) {
-          if (e.key === 'ArrowLeft') stepCarousel(-1);
-          if (e.key === 'ArrowRight') stepCarousel(1);
-        }
-      });
-
-      window.addEventListener('resize', () => {
-        const activeMedia = !activeCardVideo.classList.contains('hidden') ? activeCardVideo : activeCardImg;
-        const width = activeMedia.videoWidth || activeMedia.naturalWidth;
-        const height = activeMedia.videoHeight || activeMedia.naturalHeight;
-        if (width && height) {
-          applyFrameOrientation(activeCard, activeMedia, width, height);
-        }
-      }, { passive: true });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeProjectModal(); });
 
       renderCarousel();
     }
@@ -1021,23 +1029,63 @@
       const mobileMenu = document.getElementById('mobile-menu');
       const bar1 = document.getElementById('bar-1');
       const bar2 = document.getElementById('bar-2');
+      const mobileNavLinks = mobileMenu ? mobileMenu.querySelectorAll('.mobile-nav-link') : [];
       let menuOpen = false;
 
-      function toggleMobileMenu(forceClose = false) {
-        menuOpen = forceClose ? false : !menuOpen;
+      function setMobileMenu(open, options = {}) {
+        if (!mobileMenu || !mobileMenuBtn) return;
+
+        menuOpen = Boolean(open);
         mobileMenu.classList.toggle('opacity-0', !menuOpen);
         mobileMenu.classList.toggle('pointer-events-none', !menuOpen);
-        bar1.classList.toggle('rotate-45', menuOpen);
-        bar1.classList.toggle('translate-y-[3.5px]', menuOpen);
-        bar2.classList.toggle('-rotate-45', menuOpen);
-        bar2.classList.toggle('-translate-y-[3.5px]', menuOpen);
-        bar2.classList.toggle('w-5', menuOpen);
+        mobileMenu.setAttribute('aria-hidden', String(!menuOpen));
+        mobileMenu.inert = !menuOpen;
+        mobileMenuBtn.setAttribute('aria-expanded', String(menuOpen));
+        mobileMenuBtn.setAttribute('aria-label', menuOpen ? 'Close navigation menu' : 'Open navigation menu');
+
+        document.documentElement.classList.toggle('menu-open', menuOpen);
+        document.body.classList.toggle('menu-open', menuOpen);
+
+        if (bar1 && bar2) {
+          bar1.classList.toggle('rotate-45', menuOpen);
+          bar1.classList.toggle('translate-y-[3.5px]', menuOpen);
+          bar2.classList.toggle('-rotate-45', menuOpen);
+          bar2.classList.toggle('-translate-y-[3.5px]', menuOpen);
+          bar2.classList.toggle('w-5', menuOpen);
+        }
+
+        if (menuOpen && options.moveFocus !== false) {
+          window.requestAnimationFrame(() => mobileNavLinks[0]?.focus());
+        } else if (!menuOpen && options.restoreFocus) {
+          mobileMenuBtn.focus();
+        }
       }
 
-      mobileMenuBtn.addEventListener('click', () => toggleMobileMenu());
-      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
-        link.addEventListener('click', () => toggleMobileMenu(true));
+      function toggleMobileMenu() {
+        setMobileMenu(!menuOpen);
+      }
+
+      mobileMenuBtn?.addEventListener('click', toggleMobileMenu);
+      mobileNavLinks.forEach((link) => {
+        link.addEventListener('click', () => setMobileMenu(false));
       });
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && menuOpen) {
+          setMobileMenu(false, { restoreFocus: true });
+        }
+      });
+
+      // If the device rotates or the viewport becomes desktop-sized, close the drawer.
+      const desktopMediaQuery = window.matchMedia('(min-width: 768px)');
+      const handleDesktopResize = (event) => {
+        if (event.matches && menuOpen) setMobileMenu(false);
+      };
+      if (desktopMediaQuery.addEventListener) {
+        desktopMediaQuery.addEventListener('change', handleDesktopResize);
+      } else {
+        desktopMediaQuery.addListener(handleDesktopResize);
+      }
     }
 
     function initContactModule() {
@@ -1054,17 +1102,8 @@
       }
 
       document.querySelectorAll('.copy-trigger').forEach((btn) => {
-        btn.addEventListener('click', async () => {
+        btn.addEventListener('click', () => {
           const text = btn.getAttribute('data-copy');
-          if (navigator.clipboard && window.isSecureContext) {
-            try {
-              await navigator.clipboard.writeText(text);
-              showToast(`COPIED: ${text}`);
-              return;
-            } catch (err) {
-              // Fall back to execCommand below
-            }
-          }
           const tempInput = document.createElement('input');
           tempInput.value = text;
           document.body.appendChild(tempInput);
