@@ -58,8 +58,12 @@
     }
 
     html.modal-open,
-    body.modal-open {
+    body.modal-open,
+    html.menu-open,
+    body.menu-open {
       overflow: hidden !important;
+      overscroll-behavior: none;
+      touch-action: none;
     }
 
     .studio-canvas {
@@ -69,11 +73,13 @@
         #18191D;
     }
 
+    /* Custom subtle scrollbar */
     ::-webkit-scrollbar { width: 6px; }
     ::-webkit-scrollbar-track { background: #18191D; }
     ::-webkit-scrollbar-thumb { background: #2E3036; border-radius: 9999px; }
     ::-webkit-scrollbar-thumb:hover { background: #484C56; }
 
+    /* Hero portrait vignette */
     .hero-bg-overlay {
       background:
         radial-gradient(circle at 50% 42%, rgba(24, 25, 29, 0.08) 0%, rgba(24, 25, 29, 0.65) 85%, #18191D 100%),
@@ -89,6 +95,7 @@
       animation: subtleBreath 18s ease-in-out infinite;
     }
 
+    /* Vertical text & scroll line */
     .writing-vertical {
       writing-mode: vertical-rl;
       text-orientation: mixed;
@@ -103,10 +110,12 @@
       animation: scrollPulse 2.4s ease-in-out infinite;
     }
 
+    /* Smooth card transition for the 3-card project showcase */
     .carousel-card-transition {
       transition: all 0.55s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
+    /* Input autofill override */
     input:-webkit-autofill,
     input:-webkit-autofill:hover,
     input:-webkit-autofill:focus,
@@ -124,13 +133,14 @@
   <!-- ======================================================================= -->
   <!-- SECTION 00C: FIXED VIEWPORT CHROME (HEADER, NAV, SOCIALS, SCROLL INDEX) -->
   <!-- ======================================================================= -->
-  <header class="fixed top-0 left-0 right-0 z-40 pointer-events-none px-6 sm:px-10 md:px-14 py-6 sm:py-8 flex items-start justify-between">
+  <header class="fixed top-0 left-0 right-0 z-50 pointer-events-none px-6 sm:px-10 md:px-14 py-6 sm:py-8 flex items-start justify-between">
     <a href="#home" aria-label="Anthony Marino Home"
        class="pointer-events-auto group inline-flex flex-col leading-[0.95] font-display font-extrabold text-sm sm:text-base tracking-[0.22em] text-offWhite select-none">
       <span class="transition-transform duration-300 group-hover:translate-x-0.5">AN</span>
       <span class="transition-transform duration-300 group-hover:-translate-x-0.5">MA</span>
     </a>
 
+    <!-- Desktop Navigation -->
     <nav aria-label="Primary Navigation" class="pointer-events-auto hidden md:flex items-center space-x-10">
       <a href="#projects" data-nav="projects"
          class="nav-link text-[10px] font-semibold uppercase tracking-micro text-mutedGray transition-colors duration-300 hover:text-offWhite relative py-1">
@@ -149,6 +159,7 @@
       </a>
     </nav>
 
+    <!-- Mobile Menu Trigger -->
     <button id="mobile-menu-btn" aria-label="Toggle Menu"
             class="pointer-events-auto md:hidden flex flex-col justify-center items-end space-y-1.5 p-2 text-offWhite focus:outline-none">
       <span id="bar-1" class="block w-5 h-[1.5px] bg-offWhite transition-transform duration-300"></span>
@@ -158,7 +169,7 @@
 
   <!-- Mobile Fullscreen Drawer -->
   <div id="mobile-menu"
-       class="fixed inset-0 z-30 bg-obsidian/95 backdrop-blur-md flex flex-col items-center justify-center space-y-8 opacity-0 pointer-events-none transition-opacity duration-300 md:hidden">
+       class="fixed inset-0 z-40 bg-obsidian backdrop-blur-md flex flex-col items-center justify-center space-y-8 opacity-0 pointer-events-none transition-opacity duration-300 md:hidden">
     <a href="#home" class="mobile-nav-link text-sm font-bold uppercase tracking-ultra text-offWhite">01 &nbsp; HOME</a>
     <a href="#projects" class="mobile-nav-link text-sm font-bold uppercase tracking-ultra text-mutedGray hover:text-offWhite">02 &nbsp; PROJECTS</a>
     <a href="#services" class="mobile-nav-link text-sm font-bold uppercase tracking-ultra text-mutedGray hover:text-offWhite">03 &nbsp; SERVICES</a>
@@ -205,15 +216,19 @@
     </div>
   </aside>
 
+
   <!-- ======================================================================= -->
   <!-- MAIN PAGE SECTIONS                                                      -->
   <!-- ======================================================================= -->
   <main class="relative">
 
-    <!-- SECTION 01: HOME / HERO -->
+    <!-- --------------------------------------------------------------------- -->
+    <!-- SECTION 01: HOME / HERO PORTRAIT SECTION (#home)                      -->
+    <!-- --------------------------------------------------------------------- -->
     <section id="home" data-index=".01"
              class="portfolio-section relative w-full min-h-screen flex items-center justify-center overflow-hidden px-6 sm:px-14 md:px-24">
       <div class="absolute inset-0 z-0 overflow-hidden bg-obsidian flex items-center justify-center">
+        <!-- Extended blurred ambient background so the full widescreen frame feels continuous -->
         <img
           src="media/488990822_17953292534947400_132493397586543146_n.jpg"
           onerror="this.onerror=null;this.src='https://placehold.co/1920x1080/18191D/8A919E?text=ANTHONY+MARINO';"
@@ -221,6 +236,7 @@
           aria-hidden="true"
           class="absolute inset-0 w-full h-full object-cover object-top grayscale scale-125 blur-2xl opacity-55 select-none"
         />
+        <!-- Left & right mirrored edge-fill strips to widen the vertical photo cleanly -->
         <img
           src="media/488990822_17953292534947400_132493397586543146_n.jpg"
           alt=""
@@ -233,9 +249,10 @@
           aria-hidden="true"
           class="hidden md:block absolute right-0 top-0 h-full w-[38vw] object-cover object-right grayscale -scale-x-100 blur-xl opacity-30 select-none"
         />
+        <!-- Full uncropped portrait of Anthony Marino -->
         <img
           id="anthony-portrait"
-          src="media/Cinematic Camera Rig Portrait.png"
+          src="media/488990822_17953292534947400_132493397586543146_n.jpg"
           onerror="this.onerror=null;this.src='https://placehold.co/1920x1080/18191D/8A919E?text=ANTHONY+MARINO';"
           alt="Anthony Marino — Photographer and Videographer"
           class="relative z-10 h-full w-auto max-w-none object-contain grayscale animate-hero-bg select-none"
@@ -256,12 +273,16 @@
       </div>
     </section>
 
-    <!-- SECTION 02: PROJECTS SHOWCASE -->
+
+    <!-- --------------------------------------------------------------------- -->
+    <!-- SECTION 02: PHOTOGRAPHY & VIDEOGRAPHY SHOWCASE (#projects)            -->
+    <!-- --------------------------------------------------------------------- -->
     <section id="projects" data-index=".02"
              class="portfolio-section relative min-h-screen flex flex-col items-center justify-center px-3 sm:px-6 md:px-10 lg:px-14 py-20 sm:py-24 overflow-hidden">
       <span class="hidden lg:block absolute bottom-10 left-24 text-xs font-medium tracking-micro text-mutedGray/50 select-none">.02</span>
 
       <div class="w-full max-w-[1640px] mx-auto flex flex-col items-center text-center">
+        <!-- Category Filter Tabs -->
         <div class="flex items-center space-x-6 sm:space-x-10 mb-8 sm:mb-10" role="tablist" aria-label="Filter Works">
           <button type="button" data-filter="ALL"
                   class="filter-btn text-[10px] sm:text-[11px] font-bold uppercase tracking-editorial text-offWhite border-b border-offWhite pb-1 transition-colors">
@@ -277,23 +298,26 @@
           </button>
         </div>
 
+        <!-- 3-Card Cinema Widescreen Stage -->
         <div class="relative w-full flex items-center justify-center gap-3 sm:gap-6 lg:gap-8 my-2 select-none">
+          <!-- Left Previous Preview -->
           <button id="prev-project-card" type="button" aria-label="Previous Work"
                   class="carousel-card-transition hidden xl:block relative w-56 2xl:w-72 aspect-[16/10] rounded-sm overflow-hidden bg-slateCard border border-hairline/40 opacity-35 hover:opacity-65 scale-90 hover:scale-95 blur-[2px] hover:blur-[1px] cursor-pointer focus:outline-none flex-shrink-0 shadow-card-deep">
             <img id="prev-project-img" src="" alt="Previous Work Preview" class="w-full h-full object-cover" />
-            <video id="prev-project-video" class="hidden w-full h-full object-cover" muted playsinline preload="metadata"></video>
             <div class="absolute inset-0 bg-obsidian/45"></div>
           </button>
 
+          <!-- Center Active Cinema Card -->
           <div id="active-project-card"
                class="carousel-card-transition relative w-auto max-w-[92vw] sm:max-w-[78vw] lg:max-w-[68vw] h-[56vh] sm:h-[64vh] lg:h-[70vh] min-h-[300px] max-h-[74vh] rounded-sm overflow-hidden bg-slateCard border border-offWhite/20 hover:border-offWhite/45 shadow-[0_35px_90px_-15px_rgba(0,0,0,0.95),0_0_50px_rgba(255,255,255,0.04)] z-10 group cursor-pointer transition-all duration-500 hover:-translate-y-1.5">
             <img id="active-project-img" src="" alt="Active Photography or Videography Showcase"
-                 class="relative z-10 h-full w-full object-contain transition-transform duration-700 group-hover:scale-[1.03]" />
+                 class="relative z-10 h-full w-auto max-w-full object-contain transition-transform duration-700 group-hover:scale-[1.03]" />
             <video id="active-project-video"
-                   class="relative z-10 hidden h-full w-full object-contain transition-transform duration-700 group-hover:scale-[1.03]"
-                   muted playsinline preload="auto"></video>
+                   class="relative z-10 hidden h-full w-auto max-w-full object-contain transition-transform duration-700 group-hover:scale-[1.03]"
+                   muted playsinline preload="metadata"></video>
             <div class="absolute inset-0 z-10 bg-gradient-to-t from-obsidian/80 via-transparent to-obsidian/20 pointer-events-none"></div>
 
+            <!-- Video Play Badge -->
             <div id="video-play-badge" class="hidden absolute inset-0 items-center justify-center z-20 pointer-events-none">
               <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-obsidian/75 border border-offWhite/50 backdrop-blur-md flex items-center justify-center text-offWhite shadow-editorial transition-transform duration-300 group-hover:scale-110">
                 <svg class="w-6 h-6 ml-1" viewBox="0 0 24 24" fill="currentColor">
@@ -302,8 +326,10 @@
               </div>
             </div>
 
+            <!-- Pagination Dots -->
             <div id="carousel-dots" class="absolute top-5 right-5 flex items-center space-x-2 z-20" onclick="event.stopPropagation()"></div>
 
+            <!-- Bottom Overlay Metadata -->
             <div class="absolute bottom-5 left-6 right-6 flex items-center justify-between text-[10px] font-semibold uppercase tracking-micro text-offWhite/90 z-20">
               <span id="active-project-category">PHOTOGRAPHY</span>
               <span class="hidden sm:inline-block text-[9px] tracking-editorial text-offWhite/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300">CLICK TO EXPAND FULLSCREEN ↗</span>
@@ -311,19 +337,21 @@
             </div>
           </div>
 
+          <!-- Right Next Preview -->
           <button id="next-project-card" type="button" aria-label="Next Work"
                   class="carousel-card-transition hidden xl:block relative w-56 2xl:w-72 aspect-[16/10] rounded-sm overflow-hidden bg-slateCard border border-hairline/40 opacity-35 hover:opacity-65 scale-90 hover:scale-95 blur-[2px] hover:blur-[1px] cursor-pointer focus:outline-none flex-shrink-0 shadow-card-deep">
             <img id="next-project-img" src="" alt="Next Work Preview" class="w-full h-full object-cover" />
-            <video id="next-project-video" class="hidden w-full h-full object-cover" muted playsinline preload="metadata"></video>
             <div class="absolute inset-0 bg-obsidian/45"></div>
           </button>
         </div>
 
+        <!-- Mobile Prev/Next Controls -->
         <div class="flex xl:hidden items-center space-x-6 mt-5">
           <button id="mobile-prev-btn" type="button" class="text-[10px] uppercase tracking-micro text-mutedGray hover:text-offWhite py-2 px-5 border border-hairline rounded-sm">← PREV</button>
           <button id="mobile-next-btn" type="button" class="text-[10px] uppercase tracking-micro text-mutedGray hover:text-offWhite py-2 px-5 border border-hairline rounded-sm">NEXT →</button>
         </div>
 
+        <!-- Active Project Title & CTA -->
         <div class="mt-8 sm:mt-10 max-w-2xl mx-auto">
           <h2 id="active-project-title" class="font-display font-extrabold uppercase text-2xl sm:text-3xl md:text-4xl tracking-editorial text-offWhite transition-all duration-300">
             NOCTURNE MILAN
@@ -341,7 +369,10 @@
       </div>
     </section>
 
-    <!-- SECTION 03: SERVICES -->
+
+    <!-- --------------------------------------------------------------------- -->
+    <!-- SECTION 03: SERVICES SECTION (#services)                              -->
+    <!-- --------------------------------------------------------------------- -->
     <section id="services" data-index=".03"
              class="portfolio-section relative min-h-screen flex items-center justify-center px-6 sm:px-14 md:px-24 py-24 border-t border-hairline/30">
       <span class="hidden lg:block absolute bottom-10 left-24 text-xs font-medium tracking-micro text-mutedGray/50 select-none">.03</span>
@@ -351,16 +382,22 @@
           <span class="block text-[10px] font-semibold uppercase tracking-ultra text-mutedGray mb-3">DISCIPLINES</span>
           <h2 class="font-display font-extrabold uppercase text-2xl sm:text-4xl tracking-editorial text-offWhite">SERVICES</h2>
         </div>
+
+        <!-- Dynamic Services Grid (Rendered from Section 03 Data) -->
         <div id="services-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
       </div>
     </section>
 
-    <!-- SECTION 04: CONTACT & FOOTER -->
-    <section id="contact" data-index=".04 "
+
+    <!-- --------------------------------------------------------------------- -->
+    <!-- SECTION 04: CONTACT & FOOTER SECTION (#contact)                       -->
+    <!-- --------------------------------------------------------------------- -->
+    <section id="contact" data-index=".04"
              class="portfolio-section relative min-h-screen flex flex-col justify-between px-6 sm:px-14 md:px-24 pt-24 pb-12 border-t border-hairline/30">
       <span class="hidden lg:block absolute bottom-10 left-24 text-xs font-medium tracking-micro text-mutedGray/50 select-none">.04</span>
 
       <div class="w-full max-w-5xl mx-auto my-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        <!-- Studio Info -->
         <div class="lg:col-span-5 text-left">
           <h2 class="font-display font-extrabold uppercase text-2xl sm:text-3xl tracking-editorial text-offWhite">CONTACT</h2>
           <p class="mt-5 text-xs text-mutedGray font-light leading-relaxed max-w-sm">
@@ -391,6 +428,7 @@
           </div>
         </div>
 
+        <!-- Contact Form Card -->
         <div class="lg:col-span-7">
           <div class="bg-slateCard border border-hairline/70 rounded-sm p-8 sm:p-12 shadow-editorial">
             <h3 class="font-display font-extrabold uppercase text-lg sm:text-xl tracking-editorial text-offWhite text-center mb-8">CONTACT FORM</h3>
@@ -429,6 +467,7 @@
         </div>
       </div>
 
+      <!-- Footer -->
       <footer class="mt-20 pt-6 text-center select-none">
         <span class="block text-[9px] font-medium uppercase tracking-ultra text-mutedGray/70">THE END</span>
         <p class="mt-1.5 font-display font-bold uppercase text-xs sm:text-sm tracking-editorial text-offWhite">THANKS FOR WATCHING!</p>
@@ -437,7 +476,10 @@
 
   </main>
 
-  <!-- SECTION 05: LIGHTBOX MODAL & TOAST -->
+
+  <!-- ======================================================================= -->
+  <!-- SECTION 05: WIDESCREEN LIGHTBOX MODAL & TOAST NOTIFICATION              -->
+  <!-- ======================================================================= -->
   <div id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"
        class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 md:p-10 bg-obsidian/95 backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-300">
     <div id="project-modal-panel"
@@ -449,7 +491,7 @@
 
       <div class="relative max-h-[75vh] max-w-[90vw] flex items-center justify-center overflow-hidden bg-obsidian">
         <img id="modal-img" src="" alt="Full Resolution Work" class="relative z-10 max-h-[75vh] max-w-[90vw] w-auto h-auto object-contain" />
-        <video id="modal-video" class="relative z-10 hidden max-h-[75vh] max-w-[90vw] w-auto h-auto object-contain" controls playsinline preload="auto"></video>
+        <video id="modal-video" class="relative z-10 hidden max-h-[75vh] max-w-[90vw] w-auto h-auto object-contain" controls playsinline muted loop></video>
       </div>
 
       <div class="p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -476,11 +518,16 @@
     COPIED TO CLIPBOARD
   </div>
 
+
   <!-- ======================================================================= -->
-  <!-- MODULAR JAVASCRIPT CONTROLLERS                                          -->
+  <!-- MODULAR JAVASCRIPT CONTROLLERS (ORGANIZED BY SECTION)                   -->
   <!-- ======================================================================= -->
   <script>
+    /* =========================================================================
+       MODULE 01: PORTFOLIO DATA STORE (Edit Projects & Services Here)
+       ========================================================================= */
     const PORTFOLIO_DATA = {
+      // Tip: Right-click any file in VS Code Explorer -> "Copy Relative Path" (JS strings won't auto-suggest media/ by default)
       projects: [
         {
           title: 'NOCTURNE MILAN',
@@ -489,28 +536,18 @@
           format: 'Hasselblad 500C/M • Ilford HP5',
           shortDesc: 'Monochrome architectural shadows and quiet midnight portraits captured across Milan’s modernist districts.',
           fullDesc: 'Shot over fourteen consecutive nights in Milan, Nocturne explores the dialogue between brutalist concrete facades and solitary human silhouettes under sodium streetlights.',
-          image: 'media/787367227_18014901191947400_2632053069671032174_n.jpg',
+          image: 'media/Cinematic Camera Rig Portrait.png',
           videoUrl: ''
         },
         {
-          title: 'NOCTURNE MILAN',
-          category: 'PHOTOGRAPHY',
+          title: 'SOLARIS — BRAND FILM',
+          category: 'VIDEOGRAPHY',
           year: '2025',
-          format: 'Hasselblad 500C/M • Ilford HP5',
-          shortDesc: 'Monochrome architectural shadows and quiet midnight portraits captured across Milan’s modernist districts.',
-          fullDesc: 'Shot over fourteen consecutive nights in Milan, Nocturne explores the dialogue between brutalist concrete facades and solitary human silhouettes under sodium streetlights.',
-          image: 'media/825322808_18019522169947400_2025279014306713260_n.jpg',
-          videoUrl: ''
-        },
-        {
-          title: 'NOCTURNE MILAN',
-          category: 'PHOTOGRAPHY',
-          year: '2025',
-          format: 'Hasselblad 500C/M • Ilford HP5',
-          shortDesc: 'Monochrome architectural shadows and quiet midnight portraits captured across Milan’s modernist districts.',
-          fullDesc: 'Shot over fourteen consecutive nights in Milan, Nocturne explores the dialogue between brutalist concrete facades and solitary human silhouettes under sodium streetlights.',
-          image: 'media/819031196_18020877371946518_1115591471980066545_n.jpg',
-          videoUrl: ''
+          format: 'ARRI Alexa Mini LF • 40mm Anamorphic',
+          shortDesc: 'A widescreen atmospheric commercial film following artisans shaping raw bronze and volcanic stone.',
+          fullDesc: 'Directed and lensed for Solaris Objects, this 2.39:1 anamorphic piece uses natural chiaroscuro workshop light and spatial foley sound design.',
+          image: 'media/your-poster-1.jpg',
+          videoUrl: 'media/your-video-1.mp4'
         },
         {
           title: 'SILENT FORM',
@@ -519,7 +556,7 @@
           format: 'Leica SL2-S • 50mm Summilux',
           shortDesc: 'Editorial fashion series examining sculptural tailoring against raw coastal limestone cliffs.',
           fullDesc: 'Commissioned for Autumn/Winter editorial print, Silent Form strips away studio artifice in favor of overcast natural coastal light and stark minimalist framing.',
-          image: 'media/826509756_18019522142947400_6060382279025250650_n.jpg',
+          image: 'media/your-photo-2.jpg',
           videoUrl: ''
         },
         {
@@ -529,40 +566,9 @@
           format: 'RED V-Raptor 8K • Zeiss Supreme',
           shortDesc: 'Choreographed contemporary dance film shot inside an abandoned brutalist auditorium.',
           fullDesc: 'A single-take kinetic study pairing fluid Steadicam movement with high-contrast overhead beams to trace movement through empty architectural volume.',
-          image: '',
-          videoUrl: 'media/AQOTNTnBshSdLF_d0HDZEnHrU6AZbEDBObMPlxcSC9MQR_pC61UqwMKFRqqHlxH.mp4'
-        },
-        {
-          title: 'ECHOES IN MOTION',
-          category: 'VIDEOGRAPHY',
-          year: '2024',
-          format: 'RED V-Raptor 8K • Zeiss Supreme',
-          shortDesc: 'Choreographed contemporary dance film shot inside an abandoned brutalist auditorium.',
-          fullDesc: 'A single-take kinetic study pairing fluid Steadicam movement with high-contrast overhead beams to trace movement through empty architectural volume.',
-          image: '',
-          videoUrl: 'media/AQMmpEGjE_GJDEm8B1X4E4S85PbO7SVNIb8N3XgicFLlKvqprFzlrx4FnuRxGgEtpjxJKPJ.mp4'
-        },
-        {
-          title: 'ECHOES IN MOTION',
-          category: 'VIDEOGRAPHY',
-          year: '2024',
-          format: 'RED V-Raptor 8K • Zeiss Supreme',
-          shortDesc: 'Choreographed contemporary dance film shot inside an abandoned brutalist auditorium.',
-          fullDesc: 'A single-take kinetic study pairing fluid Steadicam movement with high-contrast overhead beams to trace movement through empty architectural volume.',
-          image: '',
-          videoUrl: 'media/AQOTNTnBshSdLF_d0HDZEnHrU6AZbEDBObMPlxcSC9MQR_pC61UqwMKFRqqHlxH.mp4'
-        },
-        {
-          title: 'ECHOES IN MOTION',
-          category: 'VIDEOGRAPHY',
-          year: '2024',
-          format: 'RED V-Raptor 8K • Zeiss Supreme',
-          shortDesc: 'Choreographed contemporary dance film shot inside an abandoned brutalist auditorium.',
-          fullDesc: 'A single-take kinetic study pairing fluid Steadicam movement with high-contrast overhead beams to trace movement through empty architectural volume.',
-          image: '',
-          videoUrl: 'media/AQNkBby9fOmJoFqQiD5y71YVMbvK0_xR3Rb4wdCdbu67ayE72Icy8phiSeAQOO9FVkUB7Z4JLC.mp4'
-        },
-       
+          image: 'media/your-poster-2.jpg',
+          videoUrl: 'media/your-video-2.mp4'
+        }
       ],
       services: [
         {
@@ -596,17 +602,18 @@
       ]
     };
 
+    /* =========================================================================
+       MODULE 02: PROJECTS CAROUSEL & LIGHTBOX CONTROLLER
+       ========================================================================= */
     function initProjectsModule() {
       let activeFilter = 'ALL';
       let currentIndex = 0;
 
       const prevCardImg = document.getElementById('prev-project-img');
-      const prevCardVideo = document.getElementById('prev-project-video');
       const activeCard = document.getElementById('active-project-card');
       const activeCardImg = document.getElementById('active-project-img');
       const activeCardVideo = document.getElementById('active-project-video');
       const nextCardImg = document.getElementById('next-project-img');
-      const nextCardVideo = document.getElementById('next-project-video');
       const activeTitle = document.getElementById('active-project-title');
       const activeDesc = document.getElementById('active-project-desc');
       const activeCategory = document.getElementById('active-project-category');
@@ -620,10 +627,12 @@
       const modalImg = document.getElementById('modal-img');
       const modalVideo = document.getElementById('modal-video');
 
+      // Match the card's aspect ratio to the actual image/video dimensions
       function applyFrameOrientation(containerEl, mediaEl, width, height) {
         if (!containerEl || !mediaEl || !width || !height) return;
         const ratio = width / height;
 
+        // Lock both width and height proportionally so the card matches the exact media aspect ratio
         const maxHeight = Math.min(window.innerHeight * 0.68, 640);
         const maxWidth = ratio >= 1
           ? Math.min(window.innerWidth * 0.72, 1120)
@@ -682,120 +691,50 @@
         activeCategory.textContent = current.category;
         activeYear.textContent = current.year;
 
-        function bindPreviewMedia(project, imgEl, videoEl) {
-          if (!imgEl) return;
-          const projectIsVideo = project.category === 'VIDEOGRAPHY' && Boolean(project.videoUrl);
-          const hasPoster = Boolean(project.image && project.image.trim());
-
-          if (projectIsVideo && videoEl) {
-            videoEl.pause();
-            videoEl.autoplay = false;
-            videoEl.muted = true;
-            videoEl.playsInline = true;
-            videoEl.preload = 'metadata';
-            videoEl.poster = hasPoster ? project.image : '';
-
-            if (videoEl.getAttribute('src') !== project.videoUrl) {
-              videoEl.src = project.videoUrl;
-              videoEl.load();
-            }
-
-            videoEl.onloadeddata = () => {
-              try {
-                videoEl.currentTime = 0.05;
-              } catch (e) {
-                // Ignore seek errors before data is ready
-              }
-            };
-
-            if (hasPoster) {
-              videoEl.classList.add('hidden');
-              imgEl.classList.remove('hidden');
-              imgEl.onerror = () => {
-                imgEl.classList.add('hidden');
-                videoEl.classList.remove('hidden');
-              };
-              imgEl.src = project.image;
-            } else {
-              imgEl.classList.add('hidden');
-              videoEl.classList.remove('hidden');
-            }
-          } else {
-            if (videoEl) {
-              videoEl.pause();
-              videoEl.removeAttribute('src');
-              videoEl.load();
-              videoEl.classList.add('hidden');
-            }
-            imgEl.classList.remove('hidden');
-            imgEl.onerror = () => {
-              imgEl.src = `https://placehold.co/800x500/1F2126/F5F5F7?text=${encodeURIComponent(project.title)}`;
-            };
-            imgEl.src = project.image || `https://placehold.co/800x500/1F2126/F5F5F7?text=${encodeURIComponent(project.title)}`;
-          }
+        if (prevCardImg) {
+          prevCardImg.onerror = () => {
+            prevCardImg.src = `https://placehold.co/800x500/1F2126/F5F5F7?text=${encodeURIComponent(prev.title)}`;
+          };
+          prevCardImg.src = prev.image;
         }
-
-        bindPreviewMedia(prev, prevCardImg, prevCardVideo);
-        bindPreviewMedia(next, nextCardImg, nextCardVideo);
+        if (nextCardImg) {
+          nextCardImg.onerror = () => {
+            nextCardImg.src = `https://placehold.co/800x500/1F2126/F5F5F7?text=${encodeURIComponent(next.title)}`;
+          };
+          nextCardImg.src = next.image;
+        }
 
         const isVideo = current.category === 'VIDEOGRAPHY' && Boolean(current.videoUrl);
         videoPlayBadge.classList.toggle('hidden', !isVideo);
         videoPlayBadge.classList.toggle('flex', isVideo);
 
         if (isVideo && activeCardVideo) {
+          // Keep the carousel card as a static poster frame (no autoplay) and size from poster or video metadata
           activeCardVideo.pause();
-          activeCardVideo.autoplay = false;
-          activeCardVideo.preload = 'auto';
-          activeCardVideo.muted = true;
-          activeCardVideo.playsInline = true;
-
-          const hasPosterImage = Boolean(current.image && current.image.trim());
-          activeCardVideo.poster = hasPosterImage ? current.image : '';
-
-          const syncVideoFrame = () => {
-            if (activeCardVideo.videoWidth && activeCardVideo.videoHeight) {
-              applyFrameOrientation(activeCard, activeCardVideo, activeCardVideo.videoWidth, activeCardVideo.videoHeight);
-            }
+          activeCardVideo.classList.add('hidden');
+          activeCardImg.classList.remove('hidden');
+          activeCardImg.onerror = () => {
+            activeCardImg.src = `https://placehold.co/1600x900/1F2126/F5F5F7?text=${encodeURIComponent(current.title)}`;
           };
+          activeCardImg.onload = () => {
+            applyFrameOrientation(activeCard, activeCardImg, activeCardImg.naturalWidth, activeCardImg.naturalHeight);
+          };
+          activeCardImg.src = current.image;
 
-          activeCardVideo.onloadedmetadata = syncVideoFrame;
-          activeCardVideo.onloadeddata = () => {
-            syncVideoFrame();
-            try {
-              activeCardVideo.currentTime = 0.05;
-            } catch (e) {
-              // Ignore seek errors before data is ready
+          activeCardVideo.preload = 'metadata';
+          activeCardVideo.poster = current.image || '';
+          activeCardVideo.onloadedmetadata = () => {
+            if (activeCardVideo.videoWidth && activeCardVideo.videoHeight) {
+              applyFrameOrientation(activeCard, activeCardImg, activeCardVideo.videoWidth, activeCardVideo.videoHeight);
             }
           };
           activeCardVideo.onerror = () => {
             console.warn(`[Portfolio Video Missing] Could not load "${current.videoUrl}" for "${current.title}".`);
-            if (hasPosterImage) {
-              activeCardVideo.classList.add('hidden');
-              activeCardImg.classList.remove('hidden');
-              activeCardImg.src = current.image;
-            }
           };
-
           if (activeCardVideo.getAttribute('src') !== current.videoUrl) {
             activeCardVideo.src = current.videoUrl;
-            activeCardVideo.load();
           }
-
-          if (hasPosterImage) {
-            activeCardVideo.classList.add('hidden');
-            activeCardImg.classList.remove('hidden');
-            activeCardImg.onerror = () => {
-              activeCardImg.classList.add('hidden');
-              activeCardVideo.classList.remove('hidden');
-            };
-            activeCardImg.onload = () => {
-              applyFrameOrientation(activeCard, activeCardImg, activeCardImg.naturalWidth, activeCardImg.naturalHeight);
-            };
-            activeCardImg.src = current.image;
-          } else {
-            activeCardImg.classList.add('hidden');
-            activeCardVideo.classList.remove('hidden');
-          }
+          activeCardVideo.currentTime = 0;
         } else {
           if (activeCardVideo) {
             activeCardVideo.pause();
@@ -847,24 +786,12 @@
           modalImg.classList.add('hidden');
           modalVideo.classList.remove('hidden');
           modalVideo.autoplay = false;
-          modalVideo.controls = true;
-          modalVideo.preload = 'auto';
-          modalVideo.poster = project.image || '';
-          applyModalOrientation(modalVideo, 9, 16);
-
-          const syncModalVideo = () => {
-            if (modalVideo.videoWidth && modalVideo.videoHeight) {
-              applyModalOrientation(modalVideo, modalVideo.videoWidth, modalVideo.videoHeight);
-            }
+          modalVideo.poster = project.image;
+          applyModalOrientation(modalVideo, 16, 9);
+          modalVideo.onloadedmetadata = () => {
+            applyModalOrientation(modalVideo, modalVideo.videoWidth, modalVideo.videoHeight);
           };
-
-          modalVideo.onloadedmetadata = syncModalVideo;
-          modalVideo.onloadeddata = syncModalVideo;
-
-          if (modalVideo.getAttribute('src') !== project.videoUrl) {
-            modalVideo.src = project.videoUrl;
-            modalVideo.load();
-          }
+          modalVideo.src = project.videoUrl;
           modalVideo.pause();
           modalVideo.currentTime = 0;
         } else {
@@ -897,6 +824,7 @@
         modalPanel.classList.add('scale-95');
       }
 
+      // Filter button events
       document.querySelectorAll('.filter-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           activeFilter = btn.getAttribute('data-filter');
@@ -925,6 +853,9 @@
       renderCarousel();
     }
 
+    /* =========================================================================
+       MODULE 03: SERVICES GRID RENDERER
+       ========================================================================= */
     function initServicesModule() {
       const grid = document.getElementById('services-grid');
       if (!grid) return;
@@ -949,6 +880,9 @@
       `).join('');
     }
 
+    /* =========================================================================
+       MODULE 04: NAVIGATION, SCROLL SPY & MOBILE MENU CONTROLLER
+       ========================================================================= */
     function initNavigationModule() {
       const sections = document.querySelectorAll('.portfolio-section');
       const navLinks = document.querySelectorAll('.nav-link');
@@ -998,14 +932,45 @@
       window.addEventListener('resize', updateActiveSectionOnScroll);
       updateActiveSectionOnScroll();
 
+      // Mobile Menu Drawer
       const mobileMenuBtn = document.getElementById('mobile-menu-btn');
       const mobileMenu = document.getElementById('mobile-menu');
       const bar1 = document.getElementById('bar-1');
       const bar2 = document.getElementById('bar-2');
       let menuOpen = false;
+      let lockedScrollY = 0;
+
+      function preventMenuTouchScroll(e) {
+        if (menuOpen) {
+          e.preventDefault();
+        }
+      }
 
       function toggleMobileMenu(forceClose = false) {
-        menuOpen = forceClose ? false : !menuOpen;
+        const nextState = forceClose ? false : !menuOpen;
+        if (nextState === menuOpen) return;
+        menuOpen = nextState;
+
+        if (menuOpen) {
+          lockedScrollY = window.scrollY;
+          document.documentElement.classList.add('menu-open');
+          document.body.classList.add('menu-open');
+          document.body.style.position = 'fixed';
+          document.body.style.top = `-${lockedScrollY}px`;
+          document.body.style.left = '0';
+          document.body.style.right = '0';
+          document.addEventListener('touchmove', preventMenuTouchScroll, { passive: false });
+        } else {
+          document.documentElement.classList.remove('menu-open');
+          document.body.classList.remove('menu-open');
+          document.body.style.position = '';
+          document.body.style.top = '';
+          document.body.style.left = '';
+          document.body.style.right = '';
+          document.removeEventListener('touchmove', preventMenuTouchScroll);
+          window.scrollTo(0, lockedScrollY);
+        }
+
         mobileMenu.classList.toggle('opacity-0', !menuOpen);
         mobileMenu.classList.toggle('pointer-events-none', !menuOpen);
         bar1.classList.toggle('rotate-45', menuOpen);
@@ -1019,8 +984,14 @@
       document.querySelectorAll('.mobile-nav-link').forEach((link) => {
         link.addEventListener('click', () => toggleMobileMenu(true));
       });
+      window.addEventListener('resize', () => {
+        if (window.innerWidth >= 768 && menuOpen) toggleMobileMenu(true);
+      });
     }
 
+    /* =========================================================================
+       MODULE 05: CONTACT FORM, CLIPBOARD & TOAST CONTROLLER
+       ========================================================================= */
     function initContactModule() {
       const toast = document.getElementById('toast-notification');
       let toastTimeout;
@@ -1073,6 +1044,9 @@
       });
     }
 
+    /* =========================================================================
+       BOOTSTRAP ALL SECTION MODULES
+       ========================================================================= */
     document.addEventListener('DOMContentLoaded', () => {
       initProjectsModule();
       initServicesModule();
