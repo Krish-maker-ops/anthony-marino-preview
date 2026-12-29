@@ -65,25 +65,66 @@
       overscroll-behavior: none;
     }
 
-    /* Mobile navigation must sit above every page section and its animations. */
+    /*
+      MOBILE NAVIGATION FIX
+      The previous Tailwind bg-obsidian/98 utility could be absent or rendered
+      translucent by the CDN build. Force an opaque viewport layer in CSS.
+      Keep the menu above all animated page content; keep only the header
+      controls above the menu so the close button remains tappable.
+    */
     #mobile-menu {
-      isolation: isolate;
+      position: fixed !important;
+      inset: 0 !important;
+      z-index: 9999 !important;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      box-sizing: border-box;
+      overflow-y: auto;
+      overscroll-behavior: contain;
       -webkit-overflow-scrolling: touch;
+      isolation: isolate;
+      background: #18191D !important;
+      background-color: #18191D !important;
+      background-image: none !important;
+      -webkit-backdrop-filter: none !important;
+      backdrop-filter: none !important;
+    }
+
+    #mobile-menu.opacity-0 {
+      opacity: 0 !important;
+      pointer-events: none !important;
+      visibility: hidden;
+    }
+
+    #mobile-menu:not(.opacity-0) {
+      opacity: 1 !important;
+      pointer-events: auto !important;
+      visibility: visible;
+    }
+
+    /* The header is transparent; only its logo and menu button receive taps. */
+    header {
+      z-index: 10000 !important;
     }
 
     @media (max-width: 767px) {
       #mobile-menu {
         padding-top: max(6rem, env(safe-area-inset-top));
+        padding-right: max(1.25rem, env(safe-area-inset-right));
         padding-bottom: max(3rem, env(safe-area-inset-bottom));
+        padding-left: max(1.25rem, env(safe-area-inset-left));
       }
 
       #mobile-menu .mobile-nav-link {
         display: flex;
         align-items: center;
         justify-content: center;
-        min-height: 44px;
-        padding: 0.5rem 1rem;
+        min-height: 48px;
+        padding: 0.75rem 1rem;
         text-align: center;
+        position: relative;
+        z-index: 1;
       }
     }
 
@@ -1045,6 +1086,8 @@
 
         document.documentElement.classList.toggle('menu-open', menuOpen);
         document.body.classList.toggle('menu-open', menuOpen);
+        document.body.style.overflow = menuOpen ? 'hidden' : '';
+        document.documentElement.style.overscrollBehavior = menuOpen ? 'none' : '';
 
         if (bar1 && bar2) {
           bar1.classList.toggle('rotate-45', menuOpen);
