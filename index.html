@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ANTHONY MARINO — Director of Photography &amp; Filmmaker</title>
+
+  <!-- ======================================================================= -->
+  <!-- SECTION 00A: EXTERNAL FONTS & TAILWIND THEME CONFIGURATION              -->
+  <!-- ======================================================================= -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Montserrat:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#18191D',
+            slateCard: '#1F2126',
+            slateElevated: '#24272D',
+            hairline: '#2E3036',
+            offWhite: '#F5F5F7',
+            mutedGray: '#8E929B',
+          },
+          fontFamily: {
+            display: ['"Montserrat"', '"Plus Jakarta Sans"', 'sans-serif'],
+            serifEditorial: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          boxShadow: {
+            'editorial': '0 25px 50px -12px rgba(0, 0, 0, 0.78)',
+            'card-deep': '0 20px 45px rgba(0, 0, 0, 0.65)',
+            'btn-matte': '0 10px 25px rgba(0, 0, 0, 0.6)',
+          },
+          letterSpacing: {
+            'ultra': '0.34em',
+            'editorial': '0.24em',
+            'micro': '0.18em',
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- ======================================================================= -->
+  <!-- SECTION 00B: GLOBAL STYLES & KEYFRAME ANIMATIONS                        -->
+  <!-- ======================================================================= -->
+  <style>
+    html, body {
+      background-color: #18191D;
+      color: #F5F5F7;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    html.modal-open,
+    body.modal-open {
+      overflow: hidden !important;
+    }
+
+    .studio-canvas {
+      background:
+        radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.03) 0%, rgba(24, 25, 29, 0) 52%),
+        radial-gradient(circle at 45% 84%, rgba(255, 255, 255, 0.035) 0%, rgba(24, 25, 29, 0) 48%),
+        #18191D;
+    }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #18191D; }
+    ::-webkit-scrollbar-thumb { background: #2E3036; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #484C56; }
+
+    .hero-bg-overlay {
+      background:
+        radial-gradient(circle at 50% 42%, rgba(24, 25, 29, 0.08) 0%, rgba(24, 25, 29, 0.65) 85%, #18191D 100%),
+        linear-gradient(to right, #18191D 0%, rgba(24, 25, 29, 0) 26%, rgba(24, 25, 29, 0) 74%, #18191D 100%),
+        linear-gradient(to top, #18191D 0%, rgba(24, 25, 29, 0) 18%, rgba(24, 25, 29, 0.25) 100%);
+    }
+
+    @keyframes subtleBreath {
+      0%, 100% { transform: scale(1) translateY(0%); }
+      50% { transform: scale(1.025) translateY(0.5%); }
+    }
+    .animate-hero-bg {
+      animation: subtleBreath 18s ease-in-out infinite;
+    }
+
+    .writing-vertical {
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { transform: scaleY(1); opacity: 0.7; }
+      50% { transform: scaleY(0.55); opacity: 0.3; }
+    }
+    .animate-scroll-line {
+      transform-origin: top;
+      animation: scrollPulse 2.4s ease-in-out infinite;
+    }
+
+    .carousel-card-transition {
+      transition: all 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    input:-webkit-autofill,
+    input:-webkit-autofill:hover,
+    input:-webkit-autofill:focus,
+    textarea:-webkit-autofill,
+    select:-webkit-autofill {
+      -webkit-text-fill-color: #F5F5F7;
+      -webkit-box-shadow: 0 0 0px 1000px #1F2126 inset;
+      transition: background-color 5000s ease-in-out 0s;
+    }
+  </style>
+</head>
+
+<body class="studio-canvas antialiased selection:bg-offWhite selection:text-obsidian">
+
+  <!-- ======================================================================= -->
+  <!-- SECTION 00C: FIXED VIEWPORT CHROME (HEADER, NAV, SOCIALS, SCROLL INDEX) -->
+  <!-- ======================================================================= -->
+  <header class="fixed top-0 left-0 right-0 z-40 pointer-events-none px-6 sm:px-10 md:px-14 py-6 sm:py-8 flex items-start justify-between">
+    <a href="#home" aria-label="Anthony Marino Home"
+       class="pointer-events-auto group inline-flex flex-col leading-[0.95] font-display font-extrabold text-sm sm:text-base tracking-[0.22em] text-offWhite select-none">
+      <span class="transition-transform duration-300 group-hover:translate-x-0.5">AN</span>
+      <span class="transition-transform duration-300 group-hover:-translate-x-0.5">MA</span>
+    </a>
+
+    <nav aria-label="Primary Navigation" class="pointer-events-auto hidden md:flex items-center space-x-10">
+      <a href="#projects" data-nav="projects"
+         class="nav-link text-[10px] font-semibold uppercase tracking-micro text-mutedGray transition-colors duration-300 hover:text-offWhite relative py-1">
+        PROJECTS
+        <span class="nav-indicator absolute bottom-0 left-0 w-full h-[1px] bg-offWhite transition-transform duration-300 origin-left scale-x-0"></span>
+      </a>
+      <a href="#services" data-nav="services"
+         class="nav-link text-[10px] font-semibold uppercase tracking-micro text-mutedGray transition-colors duration-300 hover:text-offWhite relative py-1">
+        SERVICES
+        <span class="nav-indicator absolute bottom-0 left-0 w-full h-[1px] bg-offWhite transition-transform duration-300 origin-left scale-x-0"></span>
+      </a>
+      <a href="#contact" data-nav="contact"
+         class="nav-link text-[10px] font-semibold uppercase tracking-micro text-mutedGray transition-colors duration-300 hover:text-offWhite relative py-1">
+        CONTACT
+        <span class="nav-indicator absolute bottom-0 left-0 w-full h-[1px] bg-offWhite transition-transform duration-300 origin-left scale-x-0"></span>
+      </a>
+    </nav>
+
+    <button id="mobile-menu-btn" aria-label="Toggle Menu"
+            class="pointer-events-auto md:hidden flex flex-col justify-center items-end space-y-1.5 p-2 text-offWhite focus:outline-none">
+      <span id="bar-1" class="block w-5 h-[1.5px] bg-offWhite transition-transform duration-300"></span>
+      <span id="bar-2" class="block w-3.5 h-[1.5px] bg-offWhite transition-all duration-300"></span>
+    </button>
+  </header>
+
+  <!-- Mobile Fullscreen Drawer -->
+  <div id="mobile-menu"
+       class="fixed inset-0 z-30 bg-obsidian/95 backdrop-blur-md flex flex-col items-center justify-center space-y-8 opacity-0 pointer-events-none transition-opacity duration-300 md:hidden">
+    <a href="#home" class="mobile-nav-link text-sm font-bold uppercase tracking-ultra text-offWhite">01 &nbsp; HOME</a>
+    <a href="#projects" class="mobile-nav-link text-sm font-bold uppercase tracking-ultra text-mutedGray hover:text-offWhite">02 &nbsp; PROJECTS</a>
+    <a href="#services" class="mobile-nav-link text-sm font-bold uppercase tracking-ultra text-mutedGray hover:text-offWhite">03 &nbsp; SERVICES</a>
+    <a href="#contact" class="mobile-nav-link text-sm font-bold uppercase tracking-ultra text-mutedGray hover:text-offWhite">04 &nbsp; CONTACT</a>
+  </div>
+
+  <!-- Fixed Bottom-Left Social Icons -->
+  <aside aria-label="Social Media Links"
+         class="fixed bottom-7 left-6 sm:left-10 md:left-14 z-30 hidden sm:flex flex-col items-center space-y-4 text-mutedGray">
+    <a href="https://behance.net" target="_blank" rel="noopener noreferrer" aria-label="Behance"
+       class="hover:text-offWhite hover:-translate-y-0.5 transition-all duration-300 text-[11px] font-bold tracking-tighter">Bē</a>
+    <a href="https://dribbble.com" target="_blank" rel="noopener noreferrer" aria-label="Dribbble"
+       class="hover:text-offWhite hover:-translate-y-0.5 transition-all duration-300">
+      <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <circle cx="12" cy="12" r="10"></circle>
+        <path d="M8.56 2.75c4.37 6.03 6.02 9.42 8.03 17.72m2.54-15.38c-3.72 4.35-8.94 5.66-16.88 5.85m19.5 1.9c-3.5-.93-6.63-.82-8.94 0-2.58.92-5.01 2.86-7.44 6.32"></path>
+      </svg>
+    </a>
+    <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"
+       class="hover:text-offWhite hover:-translate-y-0.5 transition-all duration-300">
+      <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+        <rect x="2" y="9" width="4" height="12"></rect>
+        <circle cx="4" cy="4" r="2"></circle>
+      </svg>
+    </a>
+    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
+       class="hover:text-offWhite hover:-translate-y-0.5 transition-all duration-300">
+      <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+      </svg>
+    </a>
+  </aside>
+
+  <!-- Fixed Bottom-Right Section Index & Scroll Line -->
+  <aside aria-label="Scroll Indicator"
+         class="fixed bottom-7 right-6 sm:right-10 md:right-14 z-30 hidden sm:flex flex-col items-center space-y-3 select-none">
+    <span id="section-counter" class="text-[11px] font-medium tracking-micro text-mutedGray transition-all duration-300">.01</span>
+    <span class="writing-vertical text-[9px] font-semibold uppercase tracking-ultra text-mutedGray/80">SCROLL</span>
+    <div class="w-[1px] h-9 bg-hairline overflow-hidden">
+      <div class="w-full h-full bg-mutedGray animate-scroll-line"></div>
+    </div>
+  </aside>
+
+  <!-- ======================================================================= -->
+  <!-- MAIN PAGE SECTIONS                                                      -->
+  <!-- ======================================================================= -->
+  <main class="relative">
+
+    <!-- SECTION 01: HOME / HERO -->
+    <section id="home" data-index=".01"
+             class="portfolio-section relative w-full min-h-screen flex items-center justify-center overflow-hidden px-6 sm:px-14 md:px-24">
+      <div class="absolute inset-0 z-0 overflow-hidden bg-obsidian flex items-center justify-center">
+        <img
+          src="media/488990822_17953292534947400_132493397586543146_n.jpg"
+          onerror="this.onerror=null;this.src='https://placehold.co/1920x1080/18191D/8A919E?text=ANTHONY+MARINO';"
+          alt=""
+          aria-hidden="true"
+          class="absolute inset-0 w-full h-full object-cover object-top grayscale scale-125 blur-2xl opacity-55 select-none"
+        />
+        <img
+          src="media/488990822_17953292534947400_132493397586543146_n.jpg"
+          alt=""
+          aria-hidden="true"
+          class="hidden md:block absolute left-0 top-0 h-full w-[38vw] object-cover object-left grayscale -scale-x-100 blur-xl opacity-30 select-none"
+        />
+        <img
+          src="media/488990822_17953292534947400_132493397586543146_n.jpg"
+          alt=""
+          aria-hidden="true"
+          class="hidden md:block absolute right-0 top-0 h-full w-[38vw] object-cover object-right grayscale -scale-x-100 blur-xl opacity-30 select-none"
+        />
+        <img
+          id="anthony-portrait"
+          src="media/Cinematic Camera Rig Portrait.png"
+          onerror="this.onerror=null;this.src='https://placehold.co/1920x1080/18191D/8A919E?text=ANTHONY+MARINO';"
+          alt="Anthony Marino — Photographer and Videographer"
+          class="relative z-10 h-full w-auto max-w-none object-contain grayscale animate-hero-bg select-none"
+        />
+        <div class="hero-bg-overlay absolute inset-0 z-20"></div>
+      </div>
+
+      <span class="hidden lg:block absolute bottom-10 left-24 z-30 text-xs font-medium tracking-micro text-mutedGray/60 select-none">.01</span>
+
+      <div class="relative z-30 max-w-4xl mx-auto flex flex-col items-center text-center">
+        <span class="text-[10px] sm:text-[11px] font-medium uppercase tracking-ultra text-mutedGray mb-4">I AM</span>
+        <h1 class="font-display font-extrabold uppercase text-offWhite leading-[1.06] tracking-[0.22em] sm:tracking-[0.30em] text-4xl sm:text-6xl md:text-7xl">
+          ANTHONY MARINO
+        </h1>
+        <p class="mt-5 text-[10px] sm:text-[11px] font-semibold uppercase tracking-editorial text-mutedGray">
+          PHOTOGRAPHER &amp; VIDEOGRAPHER
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 02: PROJECTS SHOWCASE -->
+    <section id="projects" data-index=".02"
+             class="portfolio-section relative min-h-screen flex flex-col items-center justify-center px-3 sm:px-6 md:px-10 lg:px-14 py-20 sm:py-24 overflow-hidden">
+      <span class="hidden lg:block absolute bottom-10 left-24 text-xs font-medium tracking-micro text-mutedGray/50 select-none">.02</span>
+
+      <div class="w-full max-w-[1640px] mx-auto flex flex-col items-center text-center">
+        <div class="flex items-center space-x-6 sm:space-x-10 mb-8 sm:mb-10" role="tablist" aria-label="Filter Works">
+          <button type="button" data-filter="ALL"
+                  class="filter-btn text-[10px] sm:text-[11px] font-bold uppercase tracking-editorial text-offWhite border-b border-offWhite pb-1 transition-colors">
+            ALL
+          </button>
+          <button type="button" data-filter="PHOTOGRAPHY"
+                  class="filter-btn text-[10px] sm:text-[11px] font-semibold uppercase tracking-editorial text-mutedGray hover:text-offWhite border-b border-transparent pb-1 transition-colors">
+            PHOTOGRAPHY
+          </button>
+          <button type="button" data-filter="VIDEOGRAPHY"
+                  class="filter-btn text-[10px] sm:text-[11px] font-semibold uppercase tracking-editorial text-mutedGray hover:text-offWhite border-b border-transparent pb-1 transition-colors">
+            VIDEOGRAPHY
+          </button>
+        </div>
+
+        <div class="relative w-full flex items-center justify-center gap-3 sm:gap-6 lg:gap-8 my-2 select-none">
+          <button id="prev-project-card" type="button" aria-label="Previous Work"
+                  class="carousel-card-transition hidden xl:block relative w-56 2xl:w-72 aspect-[16/10] rounded-sm overflow-hidden bg-slateCard border border-hairline/40 opacity-35 hover:opacity-65 scale-90 hover:scale-95 blur-[2px] hover:blur-[1px] cursor-pointer focus:outline-none flex-shrink-0 shadow-card-deep">
+            <img id="prev-project-img" src="" alt="Previous Work Preview" class="w-full h-full object-cover" />
+            <video id="prev-project-video" class="hidden w-full h-full object-cover" muted playsinline preload="metadata"></video>
+            <div class="absolute inset-0 bg-obsidian/45"></div>
+          </button>
+
+          <div id="active-project-card"
+               class="carousel-card-transition relative w-auto max-w-[92vw] sm:max-w-[78vw] lg:max-w-[68vw] h-[56vh] sm:h-[64vh] lg:h-[70vh] min-h-[300px] max-h-[74vh] rounded-sm overflow-hidden bg-slateCard border border-offWhite/20 hover:border-offWhite/45 shadow-[0_35px_90px_-15px_rgba(0,0,0,0.95),0_0_50px_rgba(255,255,255,0.04)] z-10 group cursor-pointer transition-all duration-500 hover:-translate-y-1.5">
+            <img id="active-project-img" src="" alt="Active Photography or Videography Showcase"
+                 class="relative z-10 h-full w-full object-contain transition-transform duration-700 group-hover:scale-[1.03]" />
+            <video id="active-project-video"
+                   class="relative z-10 hidden h-full w-full object-contain transition-transform duration-700 group-hover:scale-[1.03]"
+                   muted playsinline preload="auto"></video>
+            <div class="absolute inset-0 z-10 bg-gradient-to-t from-obsidian/80 via-transparent to-obsidian/20 pointer-events-none"></div>
+
+            <div id="video-play-badge" class="hidden absolute inset-0 items-center justify-center z-20 pointer-events-none">
+              <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-obsidian/75 border border-offWhite/50 backdrop-blur-md flex items-center justify-center text-offWhite shadow-editorial transition-transform duration-300 group-hover:scale-110">
+                <svg class="w-6 h-6 ml-1" viewBox="0 0 24 24" fill="currentColor">
+                  <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                </svg>
+              </div>
+            </div>
+
+            <div id="carousel-dots" class="absolute top-5 right-5 flex items-center space-x-2 z-20" onclick="event.stopPropagation()"></div>
+
+            <div class="absolute bottom-5 left-6 right-6 flex items-center justify-between text-[10px] font-semibold uppercase tracking-micro text-offWhite/90 z-20">
+              <span id="active-project-category">PHOTOGRAPHY</span>
+              <span class="hidden sm:inline-block text-[9px] tracking-editorial text-offWhite/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300">CLICK TO EXPAND FULLSCREEN ↗</span>
+              <span id="active-project-year">2025</span>
+            </div>
+          </div>
+
+          <button id="next-project-card" type="button" aria-label="Next Work"
+                  class="carousel-card-transition hidden xl:block relative w-56 2xl:w-72 aspect-[16/10] rounded-sm overflow-hidden bg-slateCard border border-hairline/40 opacity-35 hover:opacity-65 scale-90 hover:scale-95 blur-[2px] hover:blur-[1px] cursor-pointer focus:outline-none flex-shrink-0 shadow-card-deep">
+            <img id="next-project-img" src="" alt="Next Work Preview" class="w-full h-full object-cover" />
+            <video id="next-project-video" class="hidden w-full h-full object-cover" muted playsinline preload="metadata"></video>
+            <div class="absolute inset-0 bg-obsidian/45"></div>
+          </button>
+        </div>
+
+        <div class="flex xl:hidden items-center space-x-6 mt-5">
+          <button id="mobile-prev-btn" type="button" class="text-[10px] uppercase tracking-micro text-mutedGray hover:text-offWhite py-2 px-5 border border-hairline rounded-sm">← PREV</button>
+          <button id="mobile-next-btn" type="button" class="text-[10px] uppercase tracking-micro text-mutedGray hover:text-offWhite py-2 px-5 border border-hairline rounded-sm">NEXT →</button>
+        </div>
+
+        <div class="mt-8 sm:mt-10 max-w-2xl mx-auto">
+          <h2 id="active-project-title" class="font-display font-extrabold uppercase text-2xl sm:text-3xl md:text-4xl tracking-editorial text-offWhite transition-all duration-300">
+            NOCTURNE MILAN
+          </h2>
+          <p id="active-project-desc" class="mt-3 text-xs sm:text-sm text-mutedGray font-light leading-relaxed">
+            Monochrome architectural shadows and quiet midnight portraits captured across Milan’s modernist districts.
+          </p>
+          <div class="mt-7">
+            <button id="view-project-btn" type="button"
+                    class="px-9 py-3.5 bg-slateCard hover:bg-slateElevated border border-hairline hover:border-offWhite/50 rounded-sm shadow-btn-matte text-[10px] font-bold uppercase tracking-editorial text-offWhite transition-all duration-300 hover:-translate-y-0.5">
+              VIEW PROJECT
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: SERVICES -->
+    <section id="services" data-index=".03"
+             class="portfolio-section relative min-h-screen flex items-center justify-center px-6 sm:px-14 md:px-24 py-24 border-t border-hairline/30">
+      <span class="hidden lg:block absolute bottom-10 left-24 text-xs font-medium tracking-micro text-mutedGray/50 select-none">.03</span>
+
+      <div class="w-full max-w-6xl mx-auto">
+        <div class="mb-14">
+          <span class="block text-[10px] font-semibold uppercase tracking-ultra text-mutedGray mb-3">DISCIPLINES</span>
+          <h2 class="font-display font-extrabold uppercase text-2xl sm:text-4xl tracking-editorial text-offWhite">SERVICES</h2>
+        </div>
+        <div id="services-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: CONTACT & FOOTER -->
+    <section id="contact" data-index=".04 "
+             class="portfolio-section relative min-h-screen flex flex-col justify-between px-6 sm:px-14 md:px-24 pt-24 pb-12 border-t border-hairline/30">
+      <span class="hidden lg:block absolute bottom-10 left-24 text-xs font-medium tracking-micro text-mutedGray/50 select-none">.04</span>
+
+      <div class="w-full max-w-5xl mx-auto my-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        <div class="lg:col-span-5 text-left">
+          <h2 class="font-display font-extrabold uppercase text-2xl sm:text-3xl tracking-editorial text-offWhite">CONTACT</h2>
+          <p class="mt-5 text-xs text-mutedGray font-light leading-relaxed max-w-sm">
+            Available worldwide for commercial film productions, editorial photography commissions, and creative direction.
+          </p>
+
+          <div class="mt-9 space-y-6">
+            <div>
+              <span class="block text-[10px] font-bold uppercase tracking-micro text-offWhite mb-1">Address</span>
+              <p class="text-xs text-mutedGray font-light">Via Solferino 18, 20121 Milano MI, Italy</p>
+            </div>
+            <div>
+              <span class="block text-[10px] font-bold uppercase tracking-micro text-offWhite mb-1">Phone</span>
+              <button type="button" data-copy="+39 02 9475 8821"
+                      class="copy-trigger text-xs text-mutedGray hover:text-offWhite font-light transition-colors inline-flex items-center gap-2 group">
+                <span>+39 02 9475 8821</span>
+                <span class="text-[9px] uppercase tracking-micro opacity-0 group-hover:opacity-100 text-mutedGray transition-opacity">[COPY]</span>
+              </button>
+            </div>
+            <div>
+              <span class="block text-[10px] font-bold uppercase tracking-micro text-offWhite mb-1">E-mail</span>
+              <button type="button" data-copy="studio@anthonymarino.film"
+                      class="copy-trigger text-xs text-mutedGray hover:text-offWhite font-light transition-colors inline-flex items-center gap-2 group">
+                <span>studio@anthonymarino.film</span>
+                <span class="text-[9px] uppercase tracking-micro opacity-0 group-hover:opacity-100 text-mutedGray transition-opacity">[COPY]</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <div class="bg-slateCard border border-hairline/70 rounded-sm p-8 sm:p-12 shadow-editorial">
+            <h3 class="font-display font-extrabold uppercase text-lg sm:text-xl tracking-editorial text-offWhite text-center mb-8">CONTACT FORM</h3>
+
+            <form id="contact-form" class="space-y-6" novalidate>
+              <div>
+                <label for="input-name" class="sr-only">Your name</label>
+                <input id="input-name" name="name" type="text" required placeholder="Your name"
+                       class="w-full bg-transparent border-b border-hairline focus:border-offWhite py-2.5 text-xs text-offWhite placeholder-mutedGray/70 focus:outline-none transition-colors" />
+              </div>
+              <div>
+                <label for="input-phone" class="sr-only">Your phone</label>
+                <input id="input-phone" name="phone" type="tel" placeholder="Your phone"
+                       class="w-full bg-transparent border-b border-hairline focus:border-offWhite py-2.5 text-xs text-offWhite placeholder-mutedGray/70 focus:outline-none transition-colors" />
+              </div>
+              <div>
+                <label for="input-email" class="sr-only">Your e-mail</label>
+                <input id="input-email" name="email" type="email" required placeholder="Your e-mail"
+                       class="w-full bg-transparent border-b border-hairline focus:border-offWhite py-2.5 text-xs text-offWhite placeholder-mutedGray/70 focus:outline-none transition-colors" />
+              </div>
+              <div>
+                <label for="input-message" class="sr-only">Message</label>
+                <textarea id="input-message" name="message" rows="2" required placeholder="Message"
+                          class="w-full bg-transparent border-b border-hairline focus:border-offWhite py-2.5 text-xs text-offWhite placeholder-mutedGray/70 focus:outline-none transition-colors resize-none"></textarea>
+              </div>
+              <div class="pt-4 flex flex-col items-center">
+                <button type="submit"
+                        class="px-8 py-3.5 bg-obsidian hover:bg-slateElevated border border-hairline hover:border-mutedGray/60 rounded-sm shadow-btn-matte text-[10px] font-bold uppercase tracking-editorial text-offWhite transition-all duration-300 hover:-translate-y-0.5 inline-flex items-center space-x-2">
+                  <span>SEND MESSAGE</span>
+                  <span>+</span>
+                </button>
+                <p id="form-feedback" class="mt-4 text-[11px] tracking-micro uppercase text-center hidden"></p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <footer class="mt-20 pt-6 text-center select-none">
+        <span class="block text-[9px] font-medium uppercase tracking-ultra text-mutedGray/70">THE END</span>
+        <p class="mt-1.5 font-display font-bold uppercase text-xs sm:text-sm tracking-editorial text-offWhite">THANKS FOR WATCHING!</p>
+      </footer>
+    </section>
+
+  </main>
+
+  <!-- SECTION 05: LIGHTBOX MODAL & TOAST -->
+  <div id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"
+       class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 md:p-10 bg-obsidian/95 backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-300">
+    <div id="project-modal-panel"
+         class="relative inline-flex flex-col w-fit max-w-[94vw] bg-slateCard border border-offWhite/20 rounded-sm shadow-[0_35px_90px_rgba(0,0,0,0.95)] overflow-hidden transform scale-95 transition-transform duration-300">
+      <button id="close-modal-btn" type="button" aria-label="Close Viewer"
+              class="absolute top-4 right-4 z-30 w-10 h-10 bg-obsidian/85 hover:bg-obsidian border border-hairline hover:border-offWhite/40 rounded-sm flex items-center justify-center text-mutedGray hover:text-offWhite transition-colors">
+        ✕
+      </button>
+
+      <div class="relative max-h-[75vh] max-w-[90vw] flex items-center justify-center overflow-hidden bg-obsidian">
+        <img id="modal-img" src="" alt="Full Resolution Work" class="relative z-10 max-h-[75vh] max-w-[90vw] w-auto h-auto object-contain" />
+        <video id="modal-video" class="relative z-10 hidden max-h-[75vh] max-w-[90vw] w-auto h-auto object-contain" controls playsinline preload="auto"></video>
+      </div>
+
+      <div class="p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-3 text-[10px] font-semibold uppercase tracking-micro text-mutedGray mb-1">
+            <span id="modal-category">PHOTOGRAPHY</span>
+            <span>•</span>
+            <span id="modal-year">2025</span>
+          </div>
+          <h3 id="modal-title" class="font-display font-extrabold uppercase text-lg sm:text-2xl tracking-editorial text-offWhite">NOCTURNE MILAN</h3>
+          <p id="modal-full-desc" class="mt-2 text-xs text-mutedGray font-light max-w-2xl leading-relaxed">Full project overview.</p>
+        </div>
+
+        <div class="text-left sm:text-right flex-shrink-0 border-t sm:border-t-0 pt-3 sm:pt-0 border-hairline/60">
+          <span class="block text-[9px] uppercase tracking-micro text-mutedGray/70">FORMAT / LENS</span>
+          <span id="modal-format" class="text-xs font-medium text-offWhite mt-0.5 block">Hasselblad 500C/M • 80mm</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-notification"
+       class="fixed bottom-8 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 bg-slateElevated border border-hairline rounded-sm shadow-editorial text-[10px] font-semibold uppercase tracking-micro text-offWhite opacity-0 pointer-events-none transition-all duration-300 translate-y-2">
+    COPIED TO CLIPBOARD
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODULAR JAVASCRIPT CONTROLLERS                                          -->
+  <!-- ======================================================================= -->
+  <script>
+    const PORTFOLIO_DATA = {
+      projects: [
+        {
+          title: 'NOCTURNE MILAN',
+          category: 'PHOTOGRAPHY',
+          year: '2025',
+          format: 'Hasselblad 500C/M • Ilford HP5',
+          shortDesc: 'Monochrome architectural shadows and quiet midnight portraits captured across Milan’s modernist districts.',
+          fullDesc: 'Shot over fourteen consecutive nights in Milan, Nocturne explores the dialogue between brutalist concrete facades and solitary human silhouettes under sodium streetlights.',
+          image: 'media/787367227_18014901191947400_2632053069671032174_n.jpg',
+          videoUrl: ''
+        },
+        {
+          title: 'NOCTURNE MILAN',
+          category: 'PHOTOGRAPHY',
+          year: '2025',
+          format: 'Hasselblad 500C/M • Ilford HP5',
+          shortDesc: 'Monochrome architectural shadows and quiet midnight portraits captured across Milan’s modernist districts.',
+          fullDesc: 'Shot over fourteen consecutive nights in Milan, Nocturne explores the dialogue between brutalist concrete facades and solitary human silhouettes under sodium streetlights.',
+          image: 'media/825322808_18019522169947400_2025279014306713260_n.jpg',
+          videoUrl: ''
+        },
+        {
+          title: 'NOCTURNE MILAN',
+          category: 'PHOTOGRAPHY',
+          year: '2025',
+          format: 'Hasselblad 500C/M • Ilford HP5',
+          shortDesc: 'Monochrome architectural shadows and quiet midnight portraits captured across Milan’s modernist districts.',
+          fullDesc: 'Shot over fourteen consecutive nights in Milan, Nocturne explores the dialogue between brutalist concrete facades and solitary human silhouettes under sodium streetlights.',
+          image: 'media/819031196_18020877371946518_1115591471980066545_n.jpg',
+          videoUrl: ''
+        },
+        {
+          title: 'SILENT FORM',
+          category: 'PHOTOGRAPHY',
+          year: '2025',
+          format: 'Leica SL2-S • 50mm Summilux',
+          shortDesc: 'Editorial fashion series examining sculptural tailoring against raw coastal limestone cliffs.',
+          fullDesc: 'Commissioned for Autumn/Winter editorial print, Silent Form strips away studio artifice in favor of overcast natural coastal light and stark minimalist framing.',
+          image: 'media/826509756_18019522142947400_6060382279025250650_n.jpg',
+          videoUrl: ''
+        },
+        {
+          title: 'ECHOES IN MOTION',
+          category: 'VIDEOGRAPHY',
+          year: '2024',
+          format: 'RED V-Raptor 8K • Zeiss Supreme',
+          shortDesc: 'Choreographed contemporary dance film shot inside an abandoned brutalist auditorium.',
+          fullDesc: 'A single-take kinetic study pairing fluid Steadicam movement with high-contrast overhead beams to trace movement through empty architectural volume.',
+          image: '',
+          videoUrl: 'media/AQOTNTnBshSdLF_d0HDZEnHrU6AZbEDBObMPlxcSC9MQR_pC61UqwMKFRqqHlxH.mp4'
+        },
+        {
+          title: 'ECHOES IN MOTION',
+          category: 'VIDEOGRAPHY',
+          year: '2024',
+          format: 'RED V-Raptor 8K • Zeiss Supreme',
+          shortDesc: 'Choreographed contemporary dance film shot inside an abandoned brutalist auditorium.',
+          fullDesc: 'A single-take kinetic study pairing fluid Steadicam movement with high-contrast overhead beams to trace movement through empty architectural volume.',
+          image: '',
+          videoUrl: 'media/AQMmpEGjE_GJDEm8B1X4E4S85PbO7SVNIb8N3XgicFLlKvqprFzlrx4FnuRxGgEtpjxJKPJ.mp4'
+        },
+        {
+          title: 'ECHOES IN MOTION',
+          category: 'VIDEOGRAPHY',
+          year: '2024',
+          format: 'RED V-Raptor 8K • Zeiss Supreme',
+          shortDesc: 'Choreographed contemporary dance film shot inside an abandoned brutalist auditorium.',
+          fullDesc: 'A single-take kinetic study pairing fluid Steadicam movement with high-contrast overhead beams to trace movement through empty architectural volume.',
+          image: '',
+          videoUrl: 'media/AQOTNTnBshSdLF_d0HDZEnHrU6AZbEDBObMPlxcSC9MQR_pC61UqwMKFRqqHlxH.mp4'
+        },
+        {
+          title: 'ECHOES IN MOTION',
+          category: 'VIDEOGRAPHY',
+          year: '2024',
+          format: 'RED V-Raptor 8K • Zeiss Supreme',
+          shortDesc: 'Choreographed contemporary dance film shot inside an abandoned brutalist auditorium.',
+          fullDesc: 'A single-take kinetic study pairing fluid Steadicam movement with high-contrast overhead beams to trace movement through empty architectural volume.',
+          image: '',
+          videoUrl: 'media/AQNkBby9fOmJoFqQiD5y71YVMbvK0_xR3Rb4wdCdbu67ayE72Icy8phiSeAQOO9FVkUB7Z4JLC.mp4'
+        },
+       
+      ],
+      services: [
+        {
+          number: '01',
+          title: 'EDITORIAL PHOTOGRAPHY',
+          description: 'High-fashion portraiture, architectural studies, and tactile campaign stills captured on digital and medium format film.',
+          tag: 'STILLS & CAMPAIGNS',
+          icon: `<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle>`
+        },
+        {
+          number: '02',
+          title: 'COMMERCIAL VIDEOGRAPHY',
+          description: 'Cinematic brand films, music visuals, and documentary shorts filmed in anamorphic widescreen with atmospheric lighting.',
+          tag: 'CINEMA & MOTION',
+          icon: `<polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>`
+        },
+        {
+          number: '03',
+          title: 'COLOR & POST',
+          description: 'Bespoke film-emulation color grading, editorial retouching, and rhythmic narrative editing for cohesive visual tone.',
+          tag: 'FINISHING',
+          icon: `<circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 1 0 18"></path>`
+        },
+        {
+          number: '04',
+          title: 'CREATIVE DIRECTION',
+          description: 'End-to-end visual concepting, location scouting, casting, and set styling for luxury houses and recording artists.',
+          tag: 'PRODUCTION',
+          icon: `<rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect><line x1="7" y1="2" x2="7" y2="22"></line><line x1="17" y1="2" x2="17" y2="22"></line>`
+        }
+      ]
+    };
+
+    function initProjectsModule() {
+      let activeFilter = 'ALL';
+      let currentIndex = 0;
+
+      const prevCardImg = document.getElementById('prev-project-img');
+      const prevCardVideo = document.getElementById('prev-project-video');
+      const activeCard = document.getElementById('active-project-card');
+      const activeCardImg = document.getElementById('active-project-img');
+      const activeCardVideo = document.getElementById('active-project-video');
+      const nextCardImg = document.getElementById('next-project-img');
+      const nextCardVideo = document.getElementById('next-project-video');
+      const activeTitle = document.getElementById('active-project-title');
+      const activeDesc = document.getElementById('active-project-desc');
+      const activeCategory = document.getElementById('active-project-category');
+      const activeYear = document.getElementById('active-project-year');
+      const videoPlayBadge = document.getElementById('video-play-badge');
+      const dotsContainer = document.getElementById('carousel-dots');
+
+      const modal = document.getElementById('project-modal');
+      const modalPanel = document.getElementById('project-modal-panel');
+      const modalMediaFrame = modalPanel.querySelector('.relative.max-h-\\[75vh\\]');
+      const modalImg = document.getElementById('modal-img');
+      const modalVideo = document.getElementById('modal-video');
+
+      function applyFrameOrientation(containerEl, mediaEl, width, height) {
+        if (!containerEl || !mediaEl || !width || !height) return;
+        const ratio = width / height;
+
+        const maxHeight = Math.min(window.innerHeight * 0.68, 640);
+        const maxWidth = ratio >= 1
+          ? Math.min(window.innerWidth * 0.72, 1120)
+          : Math.min(window.innerWidth * 0.62, 540);
+
+        let targetHeight = maxHeight;
+        let targetWidth = targetHeight * ratio;
+        if (targetWidth > maxWidth) {
+          targetWidth = maxWidth;
+          targetHeight = targetWidth / ratio;
+        }
+
+        containerEl.style.aspectRatio = `${width} / ${height}`;
+        containerEl.style.width = `${Math.round(targetWidth)}px`;
+        containerEl.style.height = `${Math.round(targetHeight)}px`;
+        containerEl.style.maxWidth = '92vw';
+
+        mediaEl.classList.remove('object-cover');
+        mediaEl.classList.add('w-full', 'h-full', 'object-contain');
+      }
+
+      function applyModalOrientation(mediaEl, width, height) {
+        if (!modalMediaFrame || !modalPanel || !mediaEl || !width || !height) return;
+        const ratio = width / height;
+        const frameHeight = Math.min(window.innerHeight * 0.75, 720);
+        const maxFrameWidth = ratio >= 1 ? Math.min(window.innerWidth * 0.9, 1280) : Math.min(window.innerWidth * 0.8, 620);
+        const computedWidth = Math.min(frameHeight * ratio, maxFrameWidth);
+
+        modalMediaFrame.style.aspectRatio = `${width} / ${height}`;
+        modalMediaFrame.style.height = `${frameHeight}px`;
+        modalMediaFrame.style.width = `${computedWidth}px`;
+        modalMediaFrame.style.maxWidth = `${maxFrameWidth}px`;
+        modalPanel.style.width = `${Math.max(computedWidth, 320)}px`;
+
+        mediaEl.classList.remove('object-cover');
+        mediaEl.classList.add('w-full', 'h-full', 'object-contain');
+      }
+
+      function getFilteredProjects() {
+        return activeFilter === 'ALL'
+          ? PORTFOLIO_DATA.projects
+          : PORTFOLIO_DATA.projects.filter((p) => p.category === activeFilter);
+      }
+
+      function renderCarousel() {
+        const list = getFilteredProjects();
+        const total = list.length;
+        if (currentIndex >= total) currentIndex = 0;
+
+        const current = list[currentIndex];
+        const prev = list[(currentIndex - 1 + total) % total];
+        const next = list[(currentIndex + 1) % total];
+
+        activeTitle.textContent = current.title;
+        activeDesc.textContent = current.shortDesc;
+        activeCategory.textContent = current.category;
+        activeYear.textContent = current.year;
+
+        function bindPreviewMedia(project, imgEl, videoEl) {
+          if (!imgEl) return;
+          const projectIsVideo = project.category === 'VIDEOGRAPHY' && Boolean(project.videoUrl);
+          const hasPoster = Boolean(project.image && project.image.trim());
+
+          if (projectIsVideo && videoEl) {
+            videoEl.pause();
+            videoEl.autoplay = false;
+            videoEl.muted = true;
+            videoEl.playsInline = true;
+            videoEl.preload = 'metadata';
+            videoEl.poster = hasPoster ? project.image : '';
+
+            if (videoEl.getAttribute('src') !== project.videoUrl) {
+              videoEl.src = project.videoUrl;
+              videoEl.load();
+            }
+
+            videoEl.onloadeddata = () => {
+              try {
+                videoEl.currentTime = 0.05;
+              } catch (e) {
+                // Ignore seek errors before data is ready
+              }
+            };
+
+            if (hasPoster) {
+              videoEl.classList.add('hidden');
+              imgEl.classList.remove('hidden');
+              imgEl.onerror = () => {
+                imgEl.classList.add('hidden');
+                videoEl.classList.remove('hidden');
+              };
+              imgEl.src = project.image;
+            } else {
+              imgEl.classList.add('hidden');
+              videoEl.classList.remove('hidden');
+            }
+          } else {
+            if (videoEl) {
+              videoEl.pause();
+              videoEl.removeAttribute('src');
+              videoEl.load();
+              videoEl.classList.add('hidden');
+            }
+            imgEl.classList.remove('hidden');
+            imgEl.onerror = () => {
+              imgEl.src = `https://placehold.co/800x500/1F2126/F5F5F7?text=${encodeURIComponent(project.title)}`;
+            };
+            imgEl.src = project.image || `https://placehold.co/800x500/1F2126/F5F5F7?text=${encodeURIComponent(project.title)}`;
+          }
+        }
+
+        bindPreviewMedia(prev, prevCardImg, prevCardVideo);
+        bindPreviewMedia(next, nextCardImg, nextCardVideo);
+
+        const isVideo = current.category === 'VIDEOGRAPHY' && Boolean(current.videoUrl);
+        videoPlayBadge.classList.toggle('hidden', !isVideo);
+        videoPlayBadge.classList.toggle('flex', isVideo);
+
+        if (isVideo && activeCardVideo) {
+          activeCardVideo.pause();
+          activeCardVideo.autoplay = false;
+          activeCardVideo.preload = 'auto';
+          activeCardVideo.muted = true;
+          activeCardVideo.playsInline = true;
+
+          const hasPosterImage = Boolean(current.image && current.image.trim());
+          activeCardVideo.poster = hasPosterImage ? current.image : '';
+
+          const syncVideoFrame = () => {
+            if (activeCardVideo.videoWidth && activeCardVideo.videoHeight) {
+              applyFrameOrientation(activeCard, activeCardVideo, activeCardVideo.videoWidth, activeCardVideo.videoHeight);
+            }
+          };
+
+          activeCardVideo.onloadedmetadata = syncVideoFrame;
+          activeCardVideo.onloadeddata = () => {
+            syncVideoFrame();
+            try {
+              activeCardVideo.currentTime = 0.05;
+            } catch (e) {
+              // Ignore seek errors before data is ready
+            }
+          };
+          activeCardVideo.onerror = () => {
+            console.warn(`[Portfolio Video Missing] Could not load "${current.videoUrl}" for "${current.title}".`);
+            if (hasPosterImage) {
+              activeCardVideo.classList.add('hidden');
+              activeCardImg.classList.remove('hidden');
+              activeCardImg.src = current.image;
+            }
+          };
+
+          if (activeCardVideo.getAttribute('src') !== current.videoUrl) {
+            activeCardVideo.src = current.videoUrl;
+            activeCardVideo.load();
+          }
+
+          if (hasPosterImage) {
+            activeCardVideo.classList.add('hidden');
+            activeCardImg.classList.remove('hidden');
+            activeCardImg.onerror = () => {
+              activeCardImg.classList.add('hidden');
+              activeCardVideo.classList.remove('hidden');
+            };
+            activeCardImg.onload = () => {
+              applyFrameOrientation(activeCard, activeCardImg, activeCardImg.naturalWidth, activeCardImg.naturalHeight);
+            };
+            activeCardImg.src = current.image;
+          } else {
+            activeCardImg.classList.add('hidden');
+            activeCardVideo.classList.remove('hidden');
+          }
+        } else {
+          if (activeCardVideo) {
+            activeCardVideo.pause();
+            activeCardVideo.removeAttribute('src');
+            activeCardVideo.load();
+            activeCardVideo.classList.add('hidden');
+          }
+          activeCardImg.classList.remove('hidden');
+          activeCardImg.onerror = () => {
+            activeCardImg.src = `https://placehold.co/1600x900/1F2126/F5F5F7?text=${encodeURIComponent(current.title)}`;
+          };
+          activeCardImg.onload = () => {
+            applyFrameOrientation(activeCard, activeCardImg, activeCardImg.naturalWidth, activeCardImg.naturalHeight);
+          };
+          activeCardImg.src = current.image;
+        }
+
+        dotsContainer.innerHTML = '';
+        list.forEach((_, idx) => {
+          const dot = document.createElement('button');
+          dot.type = 'button';
+          dot.ariaLabel = `Go to work ${idx + 1}`;
+          dot.className = `w-1.5 h-1.5 rounded-full transition-all duration-300 ${
+            idx === currentIndex ? 'bg-offWhite scale-125' : 'bg-offWhite/35 hover:bg-offWhite/70'
+          }`;
+          dot.addEventListener('click', () => {
+            currentIndex = idx;
+            renderCarousel();
+          });
+          dotsContainer.appendChild(dot);
+        });
+      }
+
+      function stepCarousel(delta) {
+        const list = getFilteredProjects();
+        currentIndex = (currentIndex + delta + list.length) % list.length;
+        renderCarousel();
+      }
+
+      function openProjectModal() {
+        const project = getFilteredProjects()[currentIndex];
+        document.getElementById('modal-category').textContent = project.category;
+        document.getElementById('modal-year').textContent = project.year;
+        document.getElementById('modal-title').textContent = project.title;
+        document.getElementById('modal-full-desc').textContent = project.fullDesc;
+        document.getElementById('modal-format').textContent = project.format;
+
+        if (project.category === 'VIDEOGRAPHY' && project.videoUrl) {
+          modalImg.classList.add('hidden');
+          modalVideo.classList.remove('hidden');
+          modalVideo.autoplay = false;
+          modalVideo.controls = true;
+          modalVideo.preload = 'auto';
+          modalVideo.poster = project.image || '';
+          applyModalOrientation(modalVideo, 9, 16);
+
+          const syncModalVideo = () => {
+            if (modalVideo.videoWidth && modalVideo.videoHeight) {
+              applyModalOrientation(modalVideo, modalVideo.videoWidth, modalVideo.videoHeight);
+            }
+          };
+
+          modalVideo.onloadedmetadata = syncModalVideo;
+          modalVideo.onloadeddata = syncModalVideo;
+
+          if (modalVideo.getAttribute('src') !== project.videoUrl) {
+            modalVideo.src = project.videoUrl;
+            modalVideo.load();
+          }
+          modalVideo.pause();
+          modalVideo.currentTime = 0;
+        } else {
+          modalVideo.pause();
+          modalVideo.classList.add('hidden');
+          modalImg.classList.remove('hidden');
+          modalImg.onerror = () => {
+            modalImg.src = `https://placehold.co/1600x900/1F2126/F5F5F7?text=${encodeURIComponent(project.title)}`;
+            applyModalOrientation(modalImg, 16, 9);
+          };
+          modalImg.onload = () => {
+            applyModalOrientation(modalImg, modalImg.naturalWidth, modalImg.naturalHeight);
+          };
+          modalImg.src = project.image;
+        }
+
+        document.documentElement.classList.add('modal-open');
+        document.body.classList.add('modal-open');
+        modal.classList.remove('opacity-0', 'pointer-events-none');
+        modalPanel.classList.remove('scale-95');
+        modalPanel.classList.add('scale-100');
+      }
+
+      function closeProjectModal() {
+        modalVideo.pause();
+        document.documentElement.classList.remove('modal-open');
+        document.body.classList.remove('modal-open');
+        modal.classList.add('opacity-0', 'pointer-events-none');
+        modalPanel.classList.remove('scale-100');
+        modalPanel.classList.add('scale-95');
+      }
+
+      document.querySelectorAll('.filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeFilter = btn.getAttribute('data-filter');
+          currentIndex = 0;
+          document.querySelectorAll('.filter-btn').forEach((b) => {
+            b.classList.remove('text-offWhite', 'border-offWhite', 'font-bold');
+            b.classList.add('text-mutedGray', 'border-transparent', 'font-semibold');
+          });
+          btn.classList.remove('text-mutedGray', 'border-transparent', 'font-semibold');
+          btn.classList.add('text-offWhite', 'border-offWhite', 'font-bold');
+          renderCarousel();
+        });
+      });
+
+      document.getElementById('prev-project-card').addEventListener('click', () => stepCarousel(-1));
+      document.getElementById('next-project-card').addEventListener('click', () => stepCarousel(1));
+      document.getElementById('mobile-prev-btn').addEventListener('click', () => stepCarousel(-1));
+      document.getElementById('mobile-next-btn').addEventListener('click', () => stepCarousel(1));
+
+      document.getElementById('view-project-btn').addEventListener('click', openProjectModal);
+      document.getElementById('active-project-card').addEventListener('click', openProjectModal);
+      document.getElementById('close-modal-btn').addEventListener('click', closeProjectModal);
+      modal.addEventListener('click', (e) => { if (e.target === modal) closeProjectModal(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeProjectModal(); });
+
+      renderCarousel();
+    }
+
+    function initServicesModule() {
+      const grid = document.getElementById('services-grid');
+      if (!grid) return;
+
+      grid.innerHTML = PORTFOLIO_DATA.services.map((service) => `
+        <div class="group bg-slateCard border border-hairline/70 hover:border-mutedGray/50 rounded-sm p-7 sm:p-8 shadow-card-deep transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-8">
+              <span class="text-[11px] font-semibold tracking-micro text-mutedGray group-hover:text-offWhite transition-colors">${service.number}</span>
+              <svg class="w-5 h-5 text-mutedGray group-hover:text-offWhite transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                ${service.icon}
+              </svg>
+            </div>
+            <h3 class="font-display font-bold uppercase text-sm tracking-micro text-offWhite mb-3">${service.title}</h3>
+            <p class="text-xs text-mutedGray font-light leading-relaxed">${service.description}</p>
+          </div>
+          <div class="mt-8 pt-4 border-t border-hairline/60 flex items-center justify-between text-[9px] uppercase tracking-micro text-mutedGray/80">
+            <span>${service.tag}</span>
+            <span class="group-hover:translate-x-1 transition-transform duration-300">→</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function initNavigationModule() {
+      const sections = document.querySelectorAll('.portfolio-section');
+      const navLinks = document.querySelectorAll('.nav-link');
+      const sectionCounter = document.getElementById('section-counter');
+
+      function setActiveSection(id, indexLabel) {
+        if (sectionCounter && indexLabel) sectionCounter.textContent = indexLabel;
+
+        navLinks.forEach((link) => {
+          const indicator = link.querySelector('.nav-indicator');
+          const isActive = link.getAttribute('data-nav') === id;
+          link.classList.toggle('text-offWhite', isActive);
+          link.classList.toggle('text-mutedGray', !isActive);
+          if (indicator) {
+            indicator.classList.toggle('scale-x-100', isActive);
+            indicator.classList.toggle('scale-x-0', !isActive);
+          }
+        });
+      }
+
+      function updateActiveSectionOnScroll() {
+        const triggerPoint = window.scrollY + window.innerHeight * 0.45;
+        let currentSection = sections[0];
+
+        sections.forEach((sec) => {
+          if (triggerPoint >= sec.offsetTop) currentSection = sec;
+        });
+
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24) {
+          currentSection = sections[sections.length - 1];
+        }
+
+        if (currentSection) {
+          setActiveSection(currentSection.getAttribute('id'), currentSection.getAttribute('data-index'));
+        }
+      }
+
+      navLinks.forEach((link) => {
+        link.addEventListener('click', () => {
+          const targetId = link.getAttribute('data-nav');
+          const targetSection = document.getElementById(targetId);
+          if (targetSection) setActiveSection(targetId, targetSection.getAttribute('data-index'));
+        });
+      });
+
+      window.addEventListener('scroll', updateActiveSectionOnScroll, { passive: true });
+      window.addEventListener('resize', updateActiveSectionOnScroll);
+      updateActiveSectionOnScroll();
+
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const bar1 = document.getElementById('bar-1');
+      const bar2 = document.getElementById('bar-2');
+      let menuOpen = false;
+
+      function toggleMobileMenu(forceClose = false) {
+        menuOpen = forceClose ? false : !menuOpen;
+        mobileMenu.classList.toggle('opacity-0', !menuOpen);
+        mobileMenu.classList.toggle('pointer-events-none', !menuOpen);
+        bar1.classList.toggle('rotate-45', menuOpen);
+        bar1.classList.toggle('translate-y-[3.5px]', menuOpen);
+        bar2.classList.toggle('-rotate-45', menuOpen);
+        bar2.classList.toggle('-translate-y-[3.5px]', menuOpen);
+        bar2.classList.toggle('w-5', menuOpen);
+      }
+
+      mobileMenuBtn.addEventListener('click', () => toggleMobileMenu());
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => toggleMobileMenu(true));
+      });
+    }
+
+    function initContactModule() {
+      const toast = document.getElementById('toast-notification');
+      let toastTimeout;
+
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.remove('opacity-0', 'translate-y-2');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toast.classList.add('opacity-0', 'translate-y-2');
+        }, 2400);
+      }
+
+      document.querySelectorAll('.copy-trigger').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const text = btn.getAttribute('data-copy');
+          const tempInput = document.createElement('input');
+          tempInput.value = text;
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          try {
+            document.execCommand('copy');
+            showToast(`COPIED: ${text}`);
+          } catch (err) {
+            showToast('UNABLE TO COPY');
+          }
+          document.body.removeChild(tempInput);
+        });
+      });
+
+      const contactForm = document.getElementById('contact-form');
+      const formFeedback = document.getElementById('form-feedback');
+
+      contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nameVal = document.getElementById('input-name').value.trim();
+        const emailVal = document.getElementById('input-email').value.trim();
+        const messageVal = document.getElementById('input-message').value.trim();
+
+        if (!nameVal || !emailVal || !messageVal) {
+          formFeedback.textContent = 'PLEASE COMPLETE NAME, E-MAIL, AND MESSAGE.';
+          formFeedback.className = 'mt-4 text-[10px] tracking-micro uppercase text-center text-rose-400 block';
+          return;
+        }
+
+        formFeedback.textContent = `THANK YOU, ${nameVal.toUpperCase()}. YOUR MESSAGE HAS BEEN SENT.`;
+        formFeedback.className = 'mt-4 text-[10px] tracking-micro uppercase text-center text-emerald-400 block';
+        showToast('MESSAGE SENT TO ANTHONY MARINO');
+        contactForm.reset();
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initProjectsModule();
+      initServicesModule();
+      initNavigationModule();
+      initContactModule();
+    });
+  </script>
+</body>
+</html>
